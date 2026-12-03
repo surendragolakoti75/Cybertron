@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { Suspense, useState, useEffect, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import ReportCard from "@/components/ReportCard";
 import { Spinner } from "@/components/ui";
@@ -8,12 +8,13 @@ import { CRIME_TYPES } from "@/lib/utils";
 import { Search, Filter, X, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import ReportsLoading from "./loading";
 
 /**
  * Reports Listing Page — Client Component with client-side fetching
  * Demonstrates: Client-side Rendering, Client-side Fetching, Dynamic Routes
  */
-export default function ReportsPage() {
+function ReportsContent() {
   const searchParams = useSearchParams();
   const router       = useRouter();
 
@@ -186,6 +187,14 @@ export default function ReportsPage() {
       </div>
       <Footer />
     </>
+  );
+}
+
+export default function ReportsPage() {
+  return (
+    <Suspense fallback={<ReportsLoading />}>
+      <ReportsContent />
+    </Suspense>
   );
 }
 
